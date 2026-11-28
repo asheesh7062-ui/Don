@@ -114,8 +114,7 @@ fun PublishScreen(
                     val parsed = Uri.parse(activeUri)
                     val file = if (parsed.scheme == "file") File(parsed.path!!) else UriUtils.copyUriToInternalFile(context, parsed)
                     if (file != null) {
-                        val ok = viewModel.facebookUploadManager.shareToFacebook(file, "$title
-$description")
+                        val ok = viewModel.facebookUploadManager.shareToFacebook(file, "$title\n$description")
                         statusMsg = if (ok) "Opening Facebook Reels Upload..." else "Facebook app not installed"
                     }
                 },
